@@ -1,0 +1,44 @@
+-- EXERCISE 9: Movies + Boxoffice
+-- Tables: Movies(Id, Title, Director, Year, Length_minutes)
+-- Boxoffice(Movie_id, Rating, Domestic_sales, International_sales)
+
+1. List all movies and their combined sales in millions of dollars
+-- Combined = Domestic + International
+-- In millions = divide by 1,000,000.0
+-- Need .0 because sales are integers. Integer / Integer = Integer
+-- 361958736 / 1000000 = 361 (WRONG, loses decimals)
+-- 361958736 / 1000000.0 = 361.95 (CORRECT)
+-- --------------------------------------------
+SELECT
+Movies.Title,
+(Boxoffice.Domestic_sales + Boxoffice.International_sales) / 1000000.0 AS Combined_Sales_Millions
+FROM Movies
+JOIN Boxoffice
+ON Movies.Id = Boxoffice.Movie_id;
+
+ 2. List all movies and their ratings in percent
+-- Rating is out of 10, Percent = (Rating / Total) * 100
+-- (Rating / 10.0) * 100
+-- Example: 8.6 / 10.0 * 100 = 86%
+-- Shortcut: Rating * 10 = same thing, but long way shows understanding
+-- --------------------------------------------
+SELECT
+Movies.Title,
+(Boxoffice.Rating / 10.0) * 100 AS Rating_Percent
+FROM Movies
+JOIN Boxoffice
+ON Movies.Id = Boxoffice.Movie_id;
+
+3. List all movies that were released on even number years
+-- % = MODULO, gives remainder after division
+-- Even: Year % 2 = 0
+-- Odd: Year % 2 = 1
+-- Example: 1998 % 2 = 0 -> Even, keep it
+-- 1995 % 2 = 1 -> Odd, throw it away
+-- No JOIN needed, Year is already in Movies table
+-- --------------------------------------------
+SELECT
+Title,
+Year
+FROM Movies
+WHERE Year % 2 = 0;
